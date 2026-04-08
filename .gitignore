@@ -1,0 +1,18 @@
+# Configurations with secrets
+**/application-dev.yml
+**/application-prod.yml
+**/application-*.yml
+
+# Build outputs
+**/target/
+**/dist/
+**/build/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Environment
+.env
+.env.local
