@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sky.mapper.WebhookEventMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO webhook_events (webhook_id, event_type, payload, delivery_status, retry_count, next_retry_at, delivered_at, created_at)
+        VALUES (#{webhookId}, #{eventType}, #{payload}::jsonb, #{deliveryStatus}::delivery_status, #{retryCount}, #{nextRetryAt}, #{deliveredAt}, #{createdAt})
+    </insert>
+
+    <update id="update">
+        UPDATE webhook_events
+        <set>
+            <if test="deliveryStatus != null">
+                delivery_status = #{deliveryStatus}::delivery_status,
+            </if>
+            <if test="retryCount != null">
+                retry_count = #{retryCount},
+            </if>
+            <if test="nextRetryAt != null">
+                next_retry_at = #{nextRetryAt},
+            </if>
+            <if test="deliveredAt != null">
+                delivered_at = #{deliveredAt},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.sky.entity.WebhookEvent">
+        SELECT id, webhook_id, event_type, payload, delivery_status, retry_count, next_retry_at, delivered_at, created_at
+        FROM webhook_events
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByWebhookId" resultType="com.sky.entity.WebhookEvent">
+        SELECT * FROM webhook_events
+        WHERE webhook_id = #{webhookId}
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectPendingEvents" resultType="com.sky.entity.WebhookEvent">
+        SELECT * FROM webhook_events
+        WHERE delivery_status = 'PENDING'::delivery_status
+           OR (delivery_status = 'FAILED'::delivery_status AND retry_count &lt; 3 AND next_retry_at &lt;= now())
+        ORDER BY created_at ASC
+    </select>
+
+</mapper>

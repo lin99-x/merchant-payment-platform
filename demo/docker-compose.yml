@@ -1,0 +1,45 @@
+services:
+  backend:
+    build:
+      context: ../merchant-payment
+      dockerfile: ../demo/Dockerfile.backend
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://host.docker.internal:5432/merchant_payment
+      - SPRING_DATASOURCE_USERNAME=jinglin
+      - SPRING_DATASOURCE_PASSWORD=
+      - SPRING_DATA_REDIS_HOST=host.docker.internal
+      - SPRING_DATA_REDIS_PORT=6379
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  merchant-frontend:
+    build:
+      context: ../merchant-payment-web
+      dockerfile: ../demo/Dockerfile.merchant-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+
+  customer-frontend:
+    build:
+      context: ../customer-web
+      dockerfile: ../demo/Dockerfile.customer-frontend
+    ports:
+      - "3002:80"
+    depends_on:
+      - backend
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.proxy.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
+      - merchant-frontend
+      - customer-frontend

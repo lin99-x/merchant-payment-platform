@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sky.mapper.CustomerMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO customers (merchant_id, email, phone, name, password, api_key, metadata, created_at, updated_at)
+        VALUES (#{merchantId}, #{email}, #{phone}, #{name}, #{password}, #{apiKey}, #{metadata}::jsonb, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update">
+        UPDATE customers
+        <set>
+            <if test="email != null">
+                email = #{email},
+            </if>
+            <if test="phone != null">
+                phone = #{phone},
+            </if>
+            <if test="name != null">
+                name = #{name},
+            </if>
+            <if test="password != null">
+                password = #{password},
+            </if>
+            <if test="apiKey != null">
+                api_key = #{apiKey},
+            </if>
+            <if test="metadata != null">
+                metadata = #{metadata}::jsonb,
+            </if>
+            <if test="updatedAt != null">
+                updated_at = #{updatedAt},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.sky.entity.Customer">
+        SELECT id, merchant_id, email, phone, name, password, api_key, metadata, created_at, updated_at
+        FROM customers
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByEmail" resultType="com.sky.entity.Customer">
+        SELECT id, merchant_id, email, phone, name, password, api_key, metadata, created_at, updated_at
+        FROM customers
+        WHERE email = #{email}
+    </select>
+
+    <select id="selectByEmailAndMerchantId" resultType="com.sky.entity.Customer">
+        SELECT id, merchant_id, email, phone, name, password, api_key, metadata, created_at, updated_at
+        FROM customers
+        WHERE email = #{email} AND merchant_id = #{merchantId}
+    </select>
+
+    <select id="selectByApiKey" resultType="com.sky.entity.Customer">
+        SELECT id, merchant_id, email, phone, name, password, api_key, metadata, created_at, updated_at
+        FROM customers
+        WHERE api_key = #{apiKey}
+    </select>
+
+</mapper>

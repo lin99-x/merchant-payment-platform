@@ -1,0 +1,41 @@
+server:
+  port: 8081
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  main:
+    allow-circular-references: true
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://host.docker.internal:5432/merchant_payment}
+    username: ${SPRING_DATASOURCE_USERNAME:jinglin}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
+    type: com.alibaba.druid.pool.DruidDataSource
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:host.docker.internal}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+mybatis:
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.sky.entity
+  type-handlers-package: com.sky.handler
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com:
+      sky:
+        mapper: debug
+        service: info
+        controller: info
+
+sky:
+  jwt:
+    admin-secret-key: z47QqEplwTkEJKiSNglAbx9GjPD+EUem7at2AFJo8Hk=
+    admin-ttl: 7200000
+    admin-token-name: token

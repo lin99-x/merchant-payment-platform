@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/merchant_payment
+    username: jinglin
+    password:
+    type: com.alibaba.druid.pool.DruidDataSource
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+pagehelper:
+  # helper-dialect: postgresql
+  reasonable: true
+  support-methods-arguments: true
+
+sky:
+  alioss:
+    endpoint: oss-eu-central-1.aliyuncs.com
+    access-key-id: __PLACEHOLDER_ACCESS_KEY_ID__
+    access-key-secret: __PLACEHOLDER_ACCESS_KEY_SECRET__
+    bucket-name: merchant-payment

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sky.mapper.MerchantMapper">
+
+    <select id="selectById" resultType="com.sky.entity.Merchant">
+        SELECT id, name, email, api_key, webhook_secret, status, metadata, created_at, updated_at
+        FROM merchants
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByApiKey" resultType="com.sky.entity.Merchant">
+        SELECT id, name, email, api_key, webhook_secret, status, metadata, created_at, updated_at
+        FROM merchants
+        WHERE api_key = #{apiKey}
+    </select>
+
+</mapper>

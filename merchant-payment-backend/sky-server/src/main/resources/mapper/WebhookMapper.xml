@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sky.mapper.WebhookMapper">
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO webhooks (merchant_id, url, event_types, is_active, created_at, updated_at)
+        VALUES (#{merchantId}, #{url}, #{eventTypes}::jsonb, #{isActive}, #{createdAt}, #{updatedAt})
+    </insert>
+
+    <update id="update">
+        UPDATE webhooks
+        <set>
+            <if test="url != null">
+                url = #{url},
+            </if>
+            <if test="eventTypes != null">
+                event_types = #{eventTypes}::jsonb,
+            </if>
+            <if test="isActive != null">
+                is_active = #{isActive},
+            </if>
+            <if test="updatedAt != null">
+                updated_at = #{updatedAt},
+            </if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="selectById" resultType="com.sky.entity.Webhook">
+        SELECT id, merchant_id, url, event_types, is_active, created_at, updated_at
+        FROM webhooks
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByQuery" resultType="com.sky.entity.Webhook">
+        SELECT * FROM webhooks
+        <where>
+            <if test="merchantId != null">
+                AND merchant_id = #{merchantId}
+            </if>
+            <if test="url != null">
+                AND url = #{url}
+            </if>
+            <if test="isActive != null">
+                AND is_active = #{isActive}
+            </if>
+        </where>
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="selectByMerchantIdAndEventType" resultType="com.sky.entity.Webhook">
+        SELECT * FROM webhooks
+        WHERE (merchant_id = #{merchantId} OR #{merchantId} IS NULL)
+          AND is_active = true
+          AND event_types @> to_jsonb(#{eventType})
+    </select>
+
+</mapper>
